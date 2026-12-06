@@ -43,6 +43,9 @@ npm run build
 npm start
 ```
 
+The production server listens on `0.0.0.0:8080`, including when deployed to
+Fly.io.
+
 ## Demo accounts
 
 Password for every seeded account: `demo1234`

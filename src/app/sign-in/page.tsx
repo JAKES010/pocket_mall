@@ -17,5 +17,6 @@ export default async function SignInPage({
   const next = safeNext(params.next);
   const user = await getCurrentUser();
   if (user) redirect(next);
-  return <AuthForm mode="sign-in" next={next} />;
+  return <AuthForm mode="sign-in" next={next} />;  
 }
+
