@@ -1,4 +1,4 @@
-# fly.toml app configuration file generated for pocket-mall on 2026-12-06T14:07:53Z
+# fly.toml app configuration file generated for pocket-mall on 2026-12-06T14:38:28Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
@@ -6,22 +6,21 @@
 app = 'pocket-mall'
 primary_region = 'iad'
 
+[build]
 [env]
   ORDERDESK_DB = '/data/orderdesk.db'
 
-[build]
+[[mounts]]
+  source = 'orderdesk_data'
+  destination = '/data'
+
 [http_service]
   internal_port = 8080
   force_https = true
   auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
-  max_machines_running = 1
   processes = ['app']
-
-[[mounts]]
-  source = 'orderdesk_data'
-  destination = '/data'
 
 [[vm]]
   memory = '256mb'
